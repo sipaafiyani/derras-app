@@ -1,0 +1,22 @@
+@import '../../../../vendor/filament/filament/resources/css/theme.css';
+
+@source '../../../../app/Filament/**/*';
+@source '../../../../resources/views/filament/**/*';
+
+/*
+ * Filament secara default membuat sidebar transparan (menyatu dengan background body)
+ * di layar desktop, sehingga sidebar, topbar, dan main content tidak punya pembatas
+ * visual yang jelas satu sama lain. Aturan di bawah memberi background + border
+ * eksplisit ke masing-masing area supaya batasnya terlihat jelas di semua ukuran layar.
+ */
+.fi-sidebar {
+    @apply bg-white border-e border-gray-200 dark:bg-gray-900 dark:border-white/10;
+}
+
+.fi-topbar {
+    @apply border-b border-gray-200 dark:border-white/10;
+}
+
+.fi-main-ctn {
+    @apply bg-gray-50 dark:bg-gray-950;
+}
