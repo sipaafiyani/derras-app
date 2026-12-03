@@ -22,6 +22,9 @@ class TagihanBrandRecordsTable
     {
         return $table
             ->columns([
+                TextColumn::make('no')
+                    ->label('No')
+                    ->rowIndex(),
                 TextColumn::make('id')
                     ->label('Batch #')
                     ->sortable(),

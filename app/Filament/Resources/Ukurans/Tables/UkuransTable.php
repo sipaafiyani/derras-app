@@ -18,6 +18,9 @@ class UkuransTable
     {
         return $table
             ->columns([
+                TextColumn::make('no')
+                    ->label('No')
+                    ->rowIndex(),
                 TextColumn::make('nama_ukuran')
                     ->searchable()
                     ->sortable(),

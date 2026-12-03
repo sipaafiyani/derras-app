@@ -61,6 +61,7 @@
                 <table class="kartu-stok-table">
                     <thead>
                         <tr>
+                            <th style="width:2.5rem; text-align:center;">No</th>
                             <th>Tanggal</th>
                             <th>Keterangan</th>
                             <th class="num">Masuk</th>
@@ -70,6 +71,7 @@
                     </thead>
                     <tbody>
                         <tr class="awal">
+                            <td style="text-align:center;">—</td>
                             <td>—</td>
                             <td>Saldo awal</td>
                             <td class="num">—</td>
@@ -78,6 +80,7 @@
                         </tr>
                         @forelse ($kartu['baris'] as $baris)
                             <tr>
+                                <td style="text-align:center;">{{ $loop->iteration }}</td>
                                 <td>{{ $baris['tanggal']->translatedFormat('d M Y') }}</td>
                                 <td>{{ $baris['keterangan'] }}</td>
                                 <td class="num">{{ $baris['masuk'] ? number_format($baris['masuk'], 0, ',', '.') : '' }}</td>
@@ -86,13 +89,13 @@
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="5" style="text-align:center; color:#6b7280; padding:1.5rem;">Tidak ada mutasi pada rentang ini.</td>
+                                <td colspan="6" style="text-align:center; color:#6b7280; padding:1.5rem;">Tidak ada mutasi pada rentang ini.</td>
                             </tr>
                         @endforelse
                     </tbody>
                     <tfoot>
                         <tr>
-                            <td colspan="2">Total</td>
+                            <td colspan="3">Total</td>
                             <td class="num">{{ number_format($kartu['total_masuk'], 0, ',', '.') }}</td>
                             <td class="num">{{ number_format($kartu['total_keluar'], 0, ',', '.') }}</td>
                             <td class="num">{{ number_format($kartu['saldo_akhir'], 0, ',', '.') }}</td>

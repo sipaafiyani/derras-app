@@ -20,6 +20,9 @@ class OpnamePotongansTable
         return $table
             ->defaultSort('tanggal', 'desc')
             ->columns([
+                TextColumn::make('no')
+                    ->label('No')
+                    ->rowIndex(),
                 TextColumn::make('nomor')
                     ->searchable()
                     ->sortable(),

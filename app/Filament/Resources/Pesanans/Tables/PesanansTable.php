@@ -27,6 +27,9 @@ class PesanansTable
                 ->withCount('details as jumlah_item')
                 ->withSum('details as total_dipesan_sum', 'jumlah_dipesan'))
             ->columns([
+                TextColumn::make('no')
+                    ->label('No')
+                    ->rowIndex(),
                 TextColumn::make('nomor_po_brand')
                     ->label('Nomor PO Brand')
                     ->searchable()

@@ -23,6 +23,9 @@ class KasbonTransaksisTable
             // pegawai_id di bawah).
             ->modifyQueryUsing(fn (Builder $query) => $query->denganSaldoBerjalan())
             ->columns([
+                TextColumn::make('no')
+                    ->label('No')
+                    ->rowIndex(),
                 TextColumn::make('pegawai.nama')
                     ->label('Pegawai')
                     ->formatStateUsing(fn (KasbonTransaksi $record): string => filled($record->pegawai?->kode_pegawai)

@@ -96,6 +96,7 @@
             <table class="rekap-subkontraktor-table">
                 <thead>
                     <tr>
+                        <th style="width:2.5rem; text-align:center;">No</th>
                         <th>Nama Konveksi</th>
                         <th class="number">Jumlah Artikel</th>
                         <th class="number">Total Bayar</th>
@@ -105,6 +106,7 @@
                 <tbody>
                     @forelse ($this->getRekapSubkontraktor() as $row)
                         <tr wire:key="rekap-subkontraktor-{{ $row->subkontraktor_id }}">
+                            <td style="text-align:center;">{{ $loop->iteration }}</td>
                             <td>{{ $row->nama_konveksi }}</td>
                             <td class="number">{{ $row->jumlah_artikel }}</td>
                             <td class="number">Rp {{ number_format($row->total_bayar, 0, ',', '.') }}</td>
@@ -127,7 +129,7 @@
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="4" style="text-align: center; padding: 1.5rem 0.75rem;">
+                            <td colspan="5" style="text-align: center; padding: 1.5rem 0.75rem;">
                                 Tidak ada data produksi eksternal pada periode ini.
                             </td>
                         </tr>
@@ -135,7 +137,7 @@
                 </tbody>
                 <tfoot>
                     <tr>
-                        <td colspan="2">Total Keseluruhan</td>
+                        <td colspan="3">Total Keseluruhan</td>
                         <td class="number">Rp {{ number_format($this->getTotalBayarKeseluruhan(), 0, ',', '.') }}</td>
                         <td></td>
                     </tr>

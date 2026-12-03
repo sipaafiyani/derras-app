@@ -138,6 +138,9 @@ class PembayaranRelationManager extends RelationManager
         return $table
             ->recordTitleAttribute('tanggal_bayar')
             ->columns([
+                TextColumn::make('no')
+                    ->label('No')
+                    ->rowIndex(),
                 TextColumn::make('nomor_kwitansi')
                     ->label('Nomor Kwitansi')
                     ->searchable(),

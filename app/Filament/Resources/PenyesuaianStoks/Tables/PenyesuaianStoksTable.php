@@ -22,6 +22,9 @@ class PenyesuaianStoksTable
         return $table
             ->defaultSort('tanggal', 'desc')
             ->columns([
+                TextColumn::make('no')
+                    ->label('No')
+                    ->rowIndex(),
                 TextColumn::make('tanggal')
                     ->date()
                     ->sortable(),

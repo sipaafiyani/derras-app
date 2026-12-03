@@ -51,6 +51,9 @@ class ArtikelBahansRelationManager extends RelationManager
         return $table
             ->recordTitleAttribute('bahan_id')
             ->columns([
+                TextColumn::make('no')
+                    ->label('No')
+                    ->rowIndex(),
                 TextColumn::make('bahan.nama_bahan')
                     ->label('Bahan')
                     ->searchable(),

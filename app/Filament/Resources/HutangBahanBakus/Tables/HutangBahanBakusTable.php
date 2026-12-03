@@ -22,6 +22,9 @@ class HutangBahanBakusTable
             // ->orderBy('id') SUDAH termasuk di dalam scope itu sendiri.
             ->modifyQueryUsing(fn (Builder $query) => $query->denganSaldoBerjalan())
             ->columns([
+                TextColumn::make('no')
+                    ->label('No')
+                    ->rowIndex(),
                 TextColumn::make('tanggal')
                     ->date(),
                 TextColumn::make('jenis')

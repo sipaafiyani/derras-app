@@ -39,6 +39,9 @@ class DetailsRelationManager extends RelationManager
             ->defaultSort('id')
             ->modifyQueryUsing(fn (Builder $query): Builder => $query->with('artikelVariant.artikel'))
             ->columns([
+                TextColumn::make('no')
+                    ->label('No')
+                    ->rowIndex(),
                 TextColumn::make('artikelVariant.nama_lengkap')
                     ->label('Artikel / Varian')
                     ->searchable(query: function (Builder $query, string $search): Builder {

@@ -43,6 +43,9 @@ class VariantsRelationManager extends RelationManager
         return $table
             ->recordTitleAttribute('nama_lengkap')
             ->columns([
+                TextColumn::make('no')
+                    ->label('No')
+                    ->rowIndex(),
                 TextColumn::make('warna.nama_warna')
                     ->label('Warna')
                     ->searchable()

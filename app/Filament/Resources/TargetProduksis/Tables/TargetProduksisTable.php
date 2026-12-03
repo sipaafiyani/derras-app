@@ -22,6 +22,9 @@ class TargetProduksisTable
     {
         return $table
             ->columns([
+                TextColumn::make('no')
+                    ->label('No')
+                    ->rowIndex(),
                 TextColumn::make('artikelVariant.nama_lengkap')
                     ->label('Artikel')
                     // Lihat catatan lengkap kenapa pakai query custom (bukan

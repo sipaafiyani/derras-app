@@ -16,6 +16,9 @@ class PemakaianBahanHariansTable
     {
         return $table
             ->columns([
+                TextColumn::make('no')
+                    ->label('No')
+                    ->rowIndex(),
                 TextColumn::make('tanggal')
                     ->date()
                     ->sortable(),

@@ -158,6 +158,9 @@ class PembayaranVendorRelationManager extends RelationManager
         return $table
             ->recordTitleAttribute('tanggal_bayar')
             ->columns([
+                TextColumn::make('no')
+                    ->label('No')
+                    ->rowIndex(),
                 TextColumn::make('tanggal_bayar')
                     ->date()
                     ->sortable(),

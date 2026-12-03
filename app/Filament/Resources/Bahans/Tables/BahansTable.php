@@ -18,6 +18,9 @@ class BahansTable
     {
         return $table
             ->columns([
+                TextColumn::make('no')
+                    ->label('No')
+                    ->rowIndex(),
                 TextColumn::make('nama_bahan')
                     ->searchable(),
                 TextColumn::make('satuan')

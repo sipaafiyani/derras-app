@@ -24,6 +24,9 @@ class InvoiceVendorsTable
     {
         return $table
             ->columns([
+                TextColumn::make('no')
+                    ->label('No')
+                    ->rowIndex(),
                 TextColumn::make('nomor')
                     ->label('Nomor')
                     ->searchable()

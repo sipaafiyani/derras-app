@@ -88,6 +88,9 @@ class StokBahanPotongan extends Page implements HasTable
         return $table
             ->query(fn (): Builder => $this->getArtikelVariantQuery())
             ->columns([
+                TextColumn::make('no')
+                    ->label('No')
+                    ->rowIndex(),
                 TextColumn::make('artikel.nama_artikel')
                     ->label('Nama Artikel')
                     ->searchable()

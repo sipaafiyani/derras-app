@@ -42,6 +42,9 @@ class SubkontraktorArtikelHargasRelationManager extends RelationManager
         return $table
             ->recordTitleAttribute('nama_artikel')
             ->columns([
+                TextColumn::make('no')
+                    ->label('No')
+                    ->rowIndex(),
                 TextColumn::make('artikel.nama_artikel')
                     ->label('Artikel')
                     ->searchable(),

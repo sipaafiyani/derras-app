@@ -39,6 +39,9 @@ class PembelianBahansRelationManager extends RelationManager
         return $table
             ->recordTitleAttribute('tanggal_beli')
             ->columns([
+                TextColumn::make('no')
+                    ->label('No')
+                    ->rowIndex(),
                 TextColumn::make('tanggal_beli')
                     ->date()
                     ->sortable(),

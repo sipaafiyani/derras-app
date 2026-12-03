@@ -22,6 +22,9 @@ class PembayaranVendorsTable
     {
         return $table
             ->columns([
+                TextColumn::make('no')
+                    ->label('No')
+                    ->rowIndex(),
                 TextColumn::make('tanggal_bayar')
                     ->date()
                     ->sortable(),

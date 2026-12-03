@@ -163,6 +163,7 @@
                                      lebih ramping, kolom Jumlah Dikirim/Total Subtotal dapat
                                      ruang lebih lega. Murni tampilan, $row masih objek query
                                      mentah yang sama dari getRincianTagihan() (tidak diubah). --}}
+                                <th style="width:2.5rem; text-align:center;">No</th>
                                 <th>Artikel</th>
                                 <th class="number">Jumlah Dikirim</th>
                                 <th class="number">Total Subtotal</th>
@@ -171,6 +172,7 @@
                         <tbody>
                             @forelse ($this->getRincianTagihan() as $row)
                                 <tr wire:key="tagihan-variant-{{ $row->artikel_variant_id }}">
+                                    <td style="text-align:center;">{{ $loop->iteration }}</td>
                                     {{-- warna bisa null (artikel "polos" tanpa varian warna, lihat
                                          getRincianTagihan() -- leftJoin ke warnas) -- filter()
                                          membuang segmen kosong supaya tidak muncul " -  - " ganda. --}}
@@ -180,7 +182,7 @@
                                 </tr>
                             @empty
                                 <tr>
-                                    <td colspan="3" class="text-center text-gray-500 dark:text-gray-400">
+                                    <td colspan="4" class="text-center text-gray-500 dark:text-gray-400">
                                         Tidak ada pengiriman pada periode
                                         {{ \Illuminate\Support\Carbon::parse($this->getTanggalMulai())->locale('id')->translatedFormat('d M Y') }}
                                         &ndash;
@@ -191,7 +193,7 @@
                         </tbody>
                         <tfoot>
                             <tr>
-                                <td colspan="2">Total Tagihan</td>
+                                <td colspan="3">Total Tagihan</td>
                                 <td class="number">Rp {{ number_format($this->getTotalTagihan(), 0, ',', '.') }}</td>
                             </tr>
                         </tfoot>
@@ -239,6 +241,7 @@
                 <table class="riwayat-pembayaran-table">
                     <thead>
                         <tr>
+                            <th style="width:2.5rem; text-align:center;">No</th>
                             <th>Periode</th>
                             <th class="number">Total Tagihan</th>
                             <th>Status</th>
@@ -249,6 +252,7 @@
                     <tbody>
                         @forelse ($riwayatBelumDibayar as $riwayat)
                             <tr wire:key="riwayat-pembayaran-{{ $riwayat->id }}" class="baris-belum-dibayar">
+                                <td style="text-align:center;">{{ $loop->iteration }}</td>
                                 <td>
                                     {{ \Illuminate\Support\Carbon::parse($riwayat->tanggal_mulai)->locale('id')->translatedFormat('d M Y') }}
                                     &ndash;
@@ -279,7 +283,7 @@
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="5" class="text-center text-gray-500 dark:text-gray-400">
+                                <td colspan="6" class="text-center text-gray-500 dark:text-gray-400">
                                     Tidak ada tagihan yang belum dibayar untuk brand ini.
                                 </td>
                             </tr>
@@ -297,6 +301,7 @@
                         <table class="riwayat-pembayaran-table">
                             <thead>
                                 <tr>
+                                    <th style="width:2.5rem; text-align:center;">No</th>
                                     <th>Periode</th>
                                     <th class="number">Total Tagihan</th>
                                     <th>Status</th>
@@ -307,6 +312,7 @@
                             <tbody>
                                 @forelse ($riwayatLunas as $riwayat)
                                     <tr wire:key="riwayat-lunas-{{ $riwayat->id }}">
+                                        <td style="text-align:center;">{{ $loop->iteration }}</td>
                                         <td>
                                             {{ \Illuminate\Support\Carbon::parse($riwayat->tanggal_mulai)->locale('id')->translatedFormat('d M Y') }}
                                             &ndash;
@@ -325,7 +331,7 @@
                                     </tr>
                                 @empty
                                     <tr>
-                                        <td colspan="5" class="text-center text-gray-500 dark:text-gray-400">
+                                        <td colspan="6" class="text-center text-gray-500 dark:text-gray-400">
                                             Belum ada periode yang lunas untuk brand ini.
                                         </td>
                                     </tr>

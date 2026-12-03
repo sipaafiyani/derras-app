@@ -38,6 +38,9 @@ class DetailsRelationManager extends RelationManager
             // baru di bawah menembus relasi artikelVariant->artikel, tanpa ini jadi N+1.
             ->modifyQueryUsing(fn (Builder $query): Builder => $query->with('artikelVariant.artikel'))
             ->columns([
+                TextColumn::make('no')
+                    ->label('No')
+                    ->rowIndex(),
                 TextColumn::make('artikelVariant.nama_lengkap')
                     ->label('Artikel / Varian')
                     ->searchable(query: function (Builder $query, string $search): Builder {

@@ -81,6 +81,9 @@ class HargaVendorRelationManager extends RelationManager
         return $table
             ->recordTitleAttribute('berlaku_mulai')
             ->columns([
+                TextColumn::make('no')
+                    ->label('No')
+                    ->rowIndex(),
                 TextColumn::make('subkontraktor.nama_konveksi')
                     ->label('Vendor')
                     ->searchable(),

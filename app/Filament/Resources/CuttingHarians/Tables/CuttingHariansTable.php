@@ -20,6 +20,9 @@ class CuttingHariansTable
             // N+1 query di tabel list, pola sama seperti scopeWithSisaStok() di ArtikelVariant.
             ->modifyQueryUsing(fn (Builder $query): Builder => $query->withSum('details as total_pcs_query', 'jumlah_pcs'))
             ->columns([
+                TextColumn::make('no')
+                    ->label('No')
+                    ->rowIndex(),
                 TextColumn::make('tanggal')
                     ->date()
                     ->sortable(),

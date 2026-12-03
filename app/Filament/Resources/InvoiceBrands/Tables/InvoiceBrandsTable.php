@@ -34,6 +34,9 @@ class InvoiceBrandsTable
                 ->withSum('pembayaranDetails as qty_dibayar_sum', 'qty_dibayar')
                 ->withSum('pembayaranDetails as nilai_dibayar_sum', 'nominal_dibayar'))
             ->columns([
+                TextColumn::make('no')
+                    ->label('No')
+                    ->rowIndex(),
                 TextColumn::make('nomor_tagihan')
                     ->label('Nomor Tagihan')
                     ->searchable()

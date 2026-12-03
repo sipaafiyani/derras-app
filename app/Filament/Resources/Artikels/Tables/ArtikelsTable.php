@@ -24,6 +24,9 @@ class ArtikelsTable
             // tidak N+1 query (N artikel x 2 query relasi tiap kali tabel di-render).
             ->modifyQueryUsing(fn (Builder $query) => $query->with(['variants.warna', 'variants.ukuran']))
             ->columns([
+                TextColumn::make('no')
+                    ->label('No')
+                    ->rowIndex(),
                 TextColumn::make('brand.nama_brand')
                     ->label('Brand')
                     ->searchable(),

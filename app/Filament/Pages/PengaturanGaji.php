@@ -143,6 +143,9 @@ class PengaturanGaji extends Page implements HasTable
         return $table
             ->query(fn (): Builder => Pegawai::query()->where('tipe', $this->tipeAktif))
             ->columns([
+                TextColumn::make('no')
+                    ->label('No')
+                    ->rowIndex(),
                 TextInputColumn::make('kode_pegawai')
                     ->label('Kode')
                     ->placeholder('-')

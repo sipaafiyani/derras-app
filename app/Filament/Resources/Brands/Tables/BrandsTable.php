@@ -17,6 +17,9 @@ class BrandsTable
     {
         return $table
             ->columns([
+                TextColumn::make('no')
+                    ->label('No')
+                    ->rowIndex(),
                 TextColumn::make('nama_brand')
                     ->searchable(),
                 TextColumn::make('kontak')

@@ -125,6 +125,9 @@ class ReturRelationManager extends RelationManager
         return $table
             ->recordTitleAttribute('tanggal_retur')
             ->columns([
+                TextColumn::make('no')
+                    ->label('No')
+                    ->rowIndex(),
                 TextColumn::make('invoiceBrandDetail.artikelVariant.nama_lengkap')
                     ->label('Artikel'),
                 TextColumn::make('qty_retur')

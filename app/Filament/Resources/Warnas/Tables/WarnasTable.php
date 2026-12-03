@@ -18,6 +18,9 @@ class WarnasTable
     {
         return $table
             ->columns([
+                TextColumn::make('no')
+                    ->label('No')
+                    ->rowIndex(),
                 TextColumn::make('nama_warna')
                     ->searchable()
                     ->sortable(),

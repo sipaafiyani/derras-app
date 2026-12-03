@@ -24,6 +24,9 @@ class DetailsRelationManager extends RelationManager
             ->recordTitleAttribute('id')
             ->modifyQueryUsing(fn ($query) => $query->with('artikelVariant.ukuran'))
             ->columns([
+                TextColumn::make('no')
+                    ->label('No')
+                    ->rowIndex(),
                 TextColumn::make('artikelVariant.nama_lengkap')
                     ->label('Artikel / Varian'),
                 TextInputColumn::make('jumlah_pcs')

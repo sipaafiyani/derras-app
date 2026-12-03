@@ -26,6 +26,9 @@ class BahansRelationManager extends RelationManager
             ->recordTitleAttribute('id')
             ->modifyQueryUsing(fn ($query) => $query->with('bahan'))
             ->columns([
+                TextColumn::make('no')
+                    ->label('No')
+                    ->rowIndex(),
                 TextColumn::make('bahan.nama_bahan')
                     ->label('Bahan'),
                 TextInputColumn::make('jumlah_roll')

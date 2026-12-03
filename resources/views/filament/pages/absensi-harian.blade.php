@@ -113,6 +113,7 @@
                 <table class="absensi-grid">
                     <thead>
                         <tr>
+                            <th style="width:2.5rem; text-align:center;">No</th>
                             <th class="nama-cell">Pegawai</th>
                             @foreach ($hariList as $hari)
                                 <th>{{ $hari->locale('id')->translatedFormat('D') }}<br>{{ $hari->format('d/m') }}</th>
@@ -130,6 +131,7 @@
                             @php($final = $this->isMingguFinal($pegawai->id))
                             @php($ringkasan = $this->getRingkasan($pegawai))
                             <tr wire:key="absensi-row-{{ $pegawai->id }}" @class(['absensi-row-final' => $final])>
+                                <td style="text-align:center;">{{ $loop->iteration }}</td>
                                 <td class="nama-cell">
                                     {{ $pegawai->kode_pegawai ? "{$pegawai->kode_pegawai} - {$pegawai->nama}" : $pegawai->nama }}
                                     @if ($final)
